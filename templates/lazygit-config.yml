@@ -1,0 +1,80 @@
+# LazyGit Configuration
+# Copy to: ~/.config/lazygit/config.yml
+
+gui:
+  theme:
+    activeBorderColor:
+      - green
+      - bold
+    inactiveBorderColor:
+      - white
+  showFileTree: true
+  showRandomTip: false
+  showCommandLog: false
+  scrollHeight: 2
+  scrollPastBottom: true
+  sidePanelWidth: 0.3333
+  expandFocusedSidePanel: false
+  mainPanelSplitMode: 'flexible'
+  
+git:
+  paging:
+    colorArg: always
+    pager: delta --dark --paging=never
+  commit:
+    signOff: false
+    autoSign: true  # Auto GPG sign commits
+  merging:
+    manualCommit: false
+    args: ''
+  log:
+    order: 'topo-order'
+    showGraph: 'always'
+  skipHookPrefix: WIP
+  autoFetch: true
+  autoRefresh: true
+  branchLogCmd: 'git log {{branchName}} --oneline --decorate --graph'
+  
+os:
+  editCommand: 'code'
+  editCommandTemplate: '{{editor}} {{filename}}'
+  openCommand: 'open {{filename}}'
+  
+customCommands:
+  - key: 'P'
+    command: 'git push --force-with-lease'
+    context: 'global'
+    description: 'Push force (safe)'
+    
+  - key: 'C'
+    command: 'git commit --amend --no-edit'
+    context: 'files'
+    description: 'Amend commit (no edit)'
+    
+  - key: '<c-r>'
+    command: 'git rebase -i HEAD~10'
+    context: 'commits'
+    description: 'Interactive rebase last 10'
+    
+  - key: 'S'
+    command: 'git stash'
+    context: 'files'
+    description: 'Stash changes'
+    
+  - key: 'A'
+    command: 'git stash apply'
+    context: 'files'
+    description: 'Apply stash'
+
+refresher:
+  refreshInterval: 10
+  fetchInterval: 60
+  
+update:
+  method: prompt
+  days: 14
+  
+confirmOnQuit: false
+disableStartupPopups: true
+notARepository: 'prompt'
+promptToReturnFromSubprocess: true
